@@ -1,6 +1,6 @@
 # k-agent-conversation
 
-K1769 · 对话历史裁剪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1769 · 对话历史裁剪 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 保留系统提示词与最新轮次的对话历史裁剪器，严格保证裁剪后总令牌数不超过上下文上限。
 
@@ -11,7 +11,7 @@ K1769 · 对话历史裁剪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_conversation;`：
 
 ```sh
-k add kense-labs/k-agent-conversation --version "^0.1.0"
+k add kense-labs/k-agent-conversation --version "^0.1.1"
 k lock
 k audit
 ```
