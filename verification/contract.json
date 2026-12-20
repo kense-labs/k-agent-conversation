@@ -1,0 +1,8 @@
+{
+  "scope": "保留系统提示词与最新轮次的对话历史裁剪器，严格保证裁剪后总令牌数不超过上下文上限。",
+  "domain": "系统提示令牌数、历史消息令牌序列与上下文上限共 24 组状态。",
+  "mutant": [
+    "    if sys_tokens < 0 || max_tokens < 1 || sys_tokens > max_tokens {",
+    "    if sys_tokens < 0 || max_tokens < 1 || sys_tokens >= max_tokens {"
+  ]
+}
