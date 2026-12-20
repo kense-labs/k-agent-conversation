@@ -10,5 +10,11 @@ fn main() {
     let bad = agent_conversation::trim_history(msgs[..], 70, 60);
     assert(!bad.ok && bad.rc == 1);
     assert(agent_conversation::conversation_diagnostic(bad.rc) == "system prompt exceeds max_tokens budget");
+
+    let bad_m = [10, 0];
+    let b2 = agent_conversation::trim_history(bad_m[..], 10, 60);
+    assert(!b2.ok && b2.rc == 2);
+    assert(agent_conversation::conversation_diagnostic(0) == "ok");
+    assert(agent_conversation::conversation_diagnostic(2) == "non-positive message token count");
     print("E2E OK");
 }
