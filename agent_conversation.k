@@ -1,7 +1,7 @@
 namespace agent_conversation;
 
 import std;
-import .internal.core;
+import .internal.agent_conversation_core;
 
 struct TrimResult {
     ok:           bool = false,
@@ -37,6 +37,6 @@ fn trim_history(msg_tokens: const i64[:], sys_tokens: i64, max_tokens: i64) -> T
             break;
         }
     }
-    let _ = core::sum_tail(msg_tokens, n - kept);
+    let _ = agent_conversation_core::sum_tail(msg_tokens, n - kept);
     return TrimResult { ok: true, rc: 0, kept_msgs: kept, dropped_msgs: n - kept, total_tokens: used };
 }

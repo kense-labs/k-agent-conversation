@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_conversation_core;
 
 import std;
 
