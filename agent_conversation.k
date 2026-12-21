@@ -11,13 +11,13 @@ struct TrimResult {
     total_tokens: i64  = 0,
 }
 
-fn conversation_diagnostic(rc: i64) -> const u8[:] {
+inline fn conversation_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "system prompt exceeds max_tokens budget"; }
     return "non-positive message token count";
 }
 
-fn trim_history(msg_tokens: const i64[:], sys_tokens: i64, max_tokens: i64) -> TrimResult {
+inline fn trim_history(msg_tokens: const i64[:], sys_tokens: i64, max_tokens: i64) -> TrimResult {
     if sys_tokens < 0 || max_tokens < 1 || sys_tokens > max_tokens {
         return TrimResult { ok: false, rc: 1, .. };
     }
